@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Selamat Pagi, Sayangku - Arlianda Bagas Pradana</title>
+    <style>
+        /* Reset & Base Variables (100% Self-Contained, Tanpa External CDN) */
+        :root {
+            --bg-cream: #FDF8F3;
+            --bg-peach: #FDE8D7;
+            --bg-apricot: #F9DEC9;
+            --gold-soft: #F6D198;
+            --amber-warm: #E8A86B;
+            --terracotta: #C87D55;
+            --terracotta-dark: #B0653E;
+            --espresso: #4A3525;
+            --mocha: #6E5340;
+            --card-bg: rgba(255, 253, 250, 0.88);
+            --border-warm: rgba(232, 168, 107, 0.35);
+            --font-serif: Georgia, 'Times New Roman', Times, serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: var(--font-sans);
+            color: var(--espresso);
+            background: linear-gradient(165deg, var(--bg-cream) 0%, var(--bg-peach) 52%, var(--bg-apricot) 100%);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Canvas Partikel Cahaya Pagi */
+        #lightParticles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Cahaya Matahari Hangat di Atas */
+        .sun-orb {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 360px;
+            height: 360px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(246, 209, 152, 0.8) 0%, rgba(253, 232, 215, 0.25) 60%, rgba(253, 248, 243, 0) 100%);
+            pointer-events: none;
+            z-index: 0;
+            animation: pulseWarm 4.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseWarm {
+            0%, 100% { opacity: 0.65; transform: translateX(-50%) scale(1); }
+            50% { opacity: 0.95; transform: translateX(-50%) scale(1.06); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pingDot {
+            0% { transform: scale(1); opacity: 0.9; }
+            75%, 100% { transform: scale(1.8); opacity: 0; }
+        }
+
+        @keyframes floatUpHeart {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.85) rotate(0deg);
+            }
+            50% {
+                opacity: 0.95;
+                transform: translateY(-85px) scale(1.15) rotate(10deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-170px) scale(0.95) rotate(-8deg);
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: floatUpHeart 2.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            user-select: none;
+        }
+
+        /* Layout Utama */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 460px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 18px 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .fade-section {
+            animation: fadeInUp 0.7s ease-out both;
+        }
+
+        /* Header Top Bar */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .greeting-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid var(--border-warm);
+            box-shadow: 0 2px 8px rgba(74, 53, 37, 0.05);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--mocha);
+        }
+
+        .dot-wrapper {
+            position: relative;
+            width: 8px;
+            height: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dot-core {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--terracotta);
+        }
+
+        .dot-ping {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--terracotta);
+            animation: pingDot 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid var(--border-warm);
+            box-shadow: 0 2px 8px rgba(74, 53, 37, 0.06);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--espresso);
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        .audio-btn:hover {
+            background: #FFFFFF;
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        .audio-btn.is-playing {
+            background: var(--bg-peach);
+            border-color: var(--terracotta);
+            color: var(--terracotta-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding-top: 4px;
+        }
+
+        .sun-badge {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--gold-soft), var(--amber-warm));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px -5px rgba(200, 125, 85, 0.35);
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        .hero-kicker {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 6px;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--espresso);
+        }
+
+        .hero-name {
+            display: block;
+            margin-top: 4px;
+            font-size: 20px;
+            color: var(--terracotta);
+        }
+
+        .hero-subtitle {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--mocha);
+            padding: 0 8px;
+        }
+
+        /* Kartu Glass Hangat */
+        .warm-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 22px 20px;
+            border: 1px solid var(--border-warm);
+            box-shadow: 0 12px 28px -8px rgba(74, 53, 37, 0.09);
+        }
+
+        /* Surat 3 Langkah */
+        .letter-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .step-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--bg-peach);
+            color: var(--terracotta-dark);
+        }
+
+        .step-dots {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-dot {
+            height: 6px;
+            width: 8px;
+            border-radius: 999px;
+            background: rgba(232, 168, 107, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .step-dot.active {
+            width: 24px;
+            background: var(--terracotta);
+        }
+
+        .letter-body {
+            min-height: 205px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: opacity 0.25s ease;
+        }
+
+        .letter-title {
+            font-family: var(--font-serif);
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--espresso);
+            margin-bottom: 12px;
+            line-height: 1.35;
+        }
+
+        .letter-text {
+            font-size: 14px;
+            color: var(--mocha);
+            margin-bottom: 12px;
+            line-height: 1.68;
+        }
+
+        .letter-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .prayer-highlight {
+            background: rgba(253, 232, 215, 0.55);
+            border-left: 3px solid var(--terracotta);
+            padding: 12px 14px;
+            border-radius: 0 14px 14px 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--espresso);
+        }
+
+        .letter-nav {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(232, 168, 107, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-prev {
+            padding: 11px 14px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--mocha);
+            background: var(--bg-cream);
+            border: 1px solid var(--border-warm);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-prev:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-prev:not(:disabled):active {
+            transform: scale(0.96);
+        }
+
+        .btn-next {
+            flex: 1;
+            padding: 11px 16px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--terracotta), var(--amber-warm));
+            border: none;
+            box-shadow: 0 4px 12px rgba(200, 125, 85, 0.28);
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-next:active {
+            transform: scale(0.97);
+        }
+
+        /* Pelukan Virtual */
+        .hug-section {
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--espresso);
+        }
+
+        .section-desc {
+            font-size: 13px;
+            color: var(--mocha);
+            margin-top: 4px;
+            margin-bottom: 16px;
+        }
+
+        .hug-quote-box {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            border-radius: 18px;
+            background: rgba(253, 248, 243, 0.95);
+            border: 1px solid rgba(232, 168, 107, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .hug-quote-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 14px;
+            color: var(--espresso);
+            line-height: 1.55;
+        }
+
+        .btn-hug {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, #C87D55 0%, #D98F63 50%, #E8A86B 100%);
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 18px -4px rgba(200, 125, 85, 0.42);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-hug:active {
+            transform: scale(0.96);
+        }
+
+        .hug-counter {
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--mocha);
+        }
+
+        .hug-counter span {
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
+        /* Checklist Pengingat Pagi */
+        .checklist-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .progress-pill {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--terracotta-dark);
+            background: var(--bg-peach);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .checklist-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(253, 248, 243, 0.9);
+            border: 1px solid rgba(232, 168, 107, 0.28);
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--espresso);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .check-item:active {
+            transform: scale(0.98);
+        }
+
+        .check-item.checked {
+            background: rgba(253, 232, 215, 0.65);
+            border-color: rgba(200, 125, 85, 0.4);
+            color: var(--mocha);
+        }
+
+        .check-item.checked .check-label {
+            text-decoration: line-through;
+            opacity: 0.78;
+        }
+
+        .check-box {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 8px;
+            border: 2px solid var(--amber-warm);
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .check-item.checked .check-box {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+        }
+
+        .all-checked-note {
+            display: none;
+            margin-top: 14px;
+            padding: 13px 14px;
+            border-radius: 16px;
+            background: rgba(253, 232, 215, 0.85);
+            border: 1px solid rgba(200, 125, 85, 0.3);
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--espresso);
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .all-checked-note.visible {
+            display: block;
+        }
+
+        /* Status Toast untuk Audio Fallback */
+        .toast-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--espresso);
+            color: #FDF8F3;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            max-width: 90vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 6px 12px 0;
+        }
+
+        .footer-quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 13.5px;
+            color: var(--mocha);
+        }
+
+        .footer-divider {
+            width: 48px;
+            height: 2px;
+            background: rgba(232, 168, 107, 0.5);
+            margin: 12px auto;
+            border-radius: 999px;
+        }
+
+        .footer-credit {
+            font-size: 13px;
+            color: var(--mocha);
+            line-height: 1.6;
+        }
+
+        .footer-credit strong {
+            display: block;
+            margin-top: 2px;
+            font-family: var(--font-serif);
+            font-size: 15px;
+            color: var(--terracotta-dark);
+        }
+
+        .letter-signature {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(200, 125, 85, 0.35);
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 13.5px;
+            color: var(--espresso);
+            text-align: right;
+        }
+
+        .letter-signature span {
+            display: block;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--terracotta-dark);
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Partikel Cahaya -->
+    <canvas id="lightParticles"></canvas>
+
+    <!-- Dekorasi Cahaya Matahari -->
+    <div class="sun-orb"></div>
+
+    <!-- Kontainer Utama -->
+    <main class="container">
+
+        <!-- Header Top Bar -->
+        <header class="top-bar fade-section" style="animation-delay: 0.05s;">
+            <div class="greeting-pill">
+                <span class="dot-wrapper">
+                    <span class="dot-ping"></span>
+                    <span class="dot-core"></span>
+                </span>
+                <span id="morningGreetingTag">Selamat Pagi, Sayangku ☀️</span>
+            </div>
+
+            <button type="button" id="audioToggleBtn" class="audio-btn" aria-label="Putar atau matikan nada pagi menenangkan">
+                <span id="audioIcon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C87D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </span>
+                <span id="audioLabel">Nada Pagi</span>
+            </button>
+        </header>
+
+        <!-- Hero Sapaan Pagi -->
+        <section class="hero fade-section" style="animation-delay: 0.15s;">
+            <div class="sun-badge">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4" fill="rgba(255,255,255,0.35)"></circle>
+                    <line x1="12" y1="2" x2="12" y2="4"></line>
+                    <line x1="12" y1="20" x2="12" y2="22"></line>
+                    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                    <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                    <line x1="2" y1="12" x2="4" y2="12"></line>
+                    <line x1="20" y1="12" x2="22" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+                    <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+                </svg>
+            </div>
+
+            <p class="hero-kicker">Untukmu yang selalu kuat</p>
+            <h1 class="hero-title">
+                Selamat Pagi, Sayangku
+                <span class="hero-name">Arlianda Bagas Pradana</span>
+            </h1>
+            <p class="hero-subtitle">
+                Semoga kasih dan cahaya pagi ini membawa damai sejahtera di tengah hari-harimu yang berat, Sayangku.
+            </p>
+        </section>
+
+        <!-- Surat 3 Langkah -->
+        <section class="warm-card fade-section" style="animation-delay: 0.25s;">
+            <div class="letter-header">
+                <span id="cardStepBadge" class="step-badge">Surat 1 dari 3</span>
+                <div class="step-dots" id="stepDots">
+                    <span class="step-dot active"></span>
+                    <span class="step-dot"></span>
+                    <span class="step-dot"></span>
+                </div>
+            </div>
+
+            <div id="letterContent" class="letter-body">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+
+            <div class="letter-nav">
+                <button type="button" id="prevCardBtn" class="btn-prev" disabled>← Sebelumnya</button>
+                <button type="button" id="nextCardBtn" class="btn-next">Baca Selanjutnya →</button>
+            </div>
+        </section>
+
+        <!-- Pelukan Virtual Interaktif -->
+        <section class="warm-card hug-section fade-section" style="animation-delay: 0.35s;">
+            <h2 class="section-title">Butuh Sandaran Sebentar?</h2>
+            <p class="section-desc">
+                Kapan pun kepalamu terasa penuh atau hatimu lelah, tekan tombol di bawah ini ya.
+            </p>
+
+            <div id="hugMessageBox" class="hug-quote-box">
+                <p id="hugMessageText" class="hug-quote-text">
+                    "Kamu nggak harus selalu terlihat kuat di depanku, Sayangku. Peluk hangat buat kamu pagi ini."
+                </p>
+            </div>
+
+            <button type="button" id="hugBtn" class="btn-hug">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>Kirim Pelukan Virtual</span>
+            </button>
+
+            <p class="hug-counter">
+                Pelukan terkirim hari ini: <span id="hugCount">1</span> kali
+            </p>
+        </section>
+
+        <!-- Pengingat Kecil Pagi Ini -->
+        <section class="warm-card fade-section" style="animation-delay: 0.45s;">
+            <div class="checklist-header">
+                <h2 class="section-title">Pengingat Kecil Pagi Ini</h2>
+                <span id="checklistProgress" class="progress-pill">0/4</span>
+            </div>
+            <p class="section-desc">
+                Sebelum menjaga Ibu, jaga dirimu pelan-pelan ya, Sayangku.
+            </p>
+
+            <div class="checklist-list" id="checklistContainer">
+                <!-- Item checklist diisi otomatis oleh JavaScript -->
+            </div>
+
+            <div id="allCheckedNote" class="all-checked-note">
+                Terima kasih sudah menyayangi dirimu sendiri pagi ini, Sayangku. Tuhan Yesus menyertaimu dan aku bangga sama kamu. 🤍
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer fade-section" style="animation-delay: 0.55s;">
+            <p class="footer-quote">
+                "Satu langkah kecil setiap hari bersama Tuhan. Aku selalu ada di sampingmu, mendoakanmu dan Ibu."
+            </p>
+            <div class="footer-divider"></div>
+            <p class="footer-credit">
+                Dari wanita yang sangat mencintaimu,
+                <strong>Mira Tania Diah Hapsari.</strong>
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // ==========================================
+            // DATA KONTEN
+            // ==========================================
+            var letterCards = [
+                {
+                    badge: "Surat 1 dari 3 • Empati & Pelukan",
+                    title: "Boleh Lelah, Kamu Nggak Sendirian",
+                    isPrayer: false,
+                    paragraphs: [
+                        "Hai Sayangku, aku tahu beberapa hari ini pasti terasa berat dan melelahkan buat kamu. Melihat dan mendampingi Ibu yang sedang sakit butuh energi, kesabaran, dan kekuatan hati yang luar biasa besar.",
+                        "Kalau pagi ini kamu bangun dengan perasaan cemas, sedih, atau capek, itu wajar banget. Kamu nggak harus memikul semuanya sendirian—ada Tuhan yang menopangmu, dan aku selalu di sini buat dengerin cerita serta keluh kesahmu kapan pun."
+                    ]
+                },
+                {
+                    badge: "Surat 2 dari 3 • Doa Kesembuhan",
+                    title: "Doa Pagi untuk Kesembuhan Ibu & Kekuatanmu",
+                    isPrayer: true,
+                    paragraphs: [
+                        "\"Tuhan Yesus yang baik, di pagi ini kami berserah ke dalam tangan kasih-Mu. Jamahlah Ibu yang sedang sakit, angkatlah setiap rasa sakit dan kelemahan tubuhnya, serta pulihkan kesehatan Ibu sepenuhnya oleh bilur-bilur-Mu.",
+                        "Berikan juga kekuatan baru, kesabaran, dan damai sejahtera-Mu yang melampaui segala akal untuk Sayangku dalam menjaga Ibu hari ini. Kami percaya penyertaan-Mu sempurna. Dalam nama Tuhan Yesus, Amin.\""
+                    ]
+                },
+                {
+                    badge: "Surat 3 dari 3 • Untuk Kesehatanmu",
+                    title: "Jangan Lupa Jaga Dirimu Sendiri",
+                    isPrayer: false,
+                    hasSignature: true,
+                    paragraphs: [
+                        "Sayangku, Ibu butuh kamu dalam keadaan sehat dan kuat. Jadi tolong jangan abaikan kondisi tubuhmu sendiri di tengah kesibukan menjaga Ibu ya.",
+                        "Sempatkan minum air putih, isi perutmu walau cuma beberapa suap sarapan, dan tarik napas dalam-dalam saat pikiran mulai penuh. Pelan-pelan saja, kita serahkan kekhawatiran kita pada Tuhan dan lewati masa sulit ini bareng-bareng."
+                    ]
+                }
+            ];
+
+            var hugAffirmations = [
+                "\"Peluk erat buat Sayangku. Tarik napas pelan-pelan, kamu sudah melakukan yang terbaik hari ini.\"",
+                "\"Tuhan Yesus menjamah dan memulihkan Ibu. Tetap kuat ya Sayangku, aku selalu bangga sama ketulusanmu.\"",
+                "\"Kalau pundakmu terasa berat, bersandarlah pada Tuhan dan ingat ada aku yang siap menemanimu kapan saja.\"",
+                "\"Badai ini pasti berlalu, Sayangku. Hari-hari penuh sukacita bersama Ibu yang sehat pasti akan datang lagi.\"",
+                "\"Kamu lelaki hebat dan anak yang luar biasa berbakti. Kiranya damai sejahtera Tuhan memenuhi hatimu hari ini.\"",
+                "\"Satu hari pada satu waktu bersama Tuhan. Kamu nggak sendirian menghadapi semua ini, Sayangku.\"",
+                "\"Istirahatkan pikiranmu sejenak di pelukan ini. Kamu disayang dan selalu kubawa dalam doa.\""
+            ];
+
+            var checklistItems = [
+                { id: "water", label: "Minum segelas air putih hangat setelah bangun tidur" },
+                { id: "breath", label: "Tarik napas dalam 3 kali dan serahkan hari ini pada Tuhan" },
+                { id: "eat", label: "Makan sarapan walau sedikit supaya tenagamu terjaga" },
+                { id: "chat", label: "Kabari aku kalau kamu capek atau butuh teman cerita" }
+            ];
+
+            // ==========================================
+            // STATE APLIKASI
+            // ==========================================
+            var currentCardIndex = 0;
+            var hugCount = 1;
+            var lastAffirmationIndex = -1;
+            var checkedState = {};
+            var audioCtx = null;
+            var isAudioPlaying = false;
+            var chimeInterval = null;
+            var toastTimeout = null;
+
+            // ==========================================
+            // UTILITAS TOAST AMAN
+            // ==========================================
+            function showToast(message) {
+                var toast = document.getElementById("toastBanner");
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add("show");
+                if (toastTimeout) {
+                    clearTimeout(toastTimeout);
+                }
+                toastTimeout = setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 3000);
+            }
+
+            // ==========================================
+            // SAPAAN KONTEKSTUAL BERDASARKAN JAM
+            // ==========================================
+            function updateGreetingTag() {
+                var tagEl = document.getElementById("morningGreetingTag");
+                if (!tagEl) return;
+                var hour = new Date().getHours();
+                if (hour >= 4 && hour < 11) {
+                    tagEl.textContent = "Selamat Pagi, Sayangku ☀️";
+                } else if (hour >= 11 && hour < 15) {
+                    tagEl.textContent = "Semangat Siang, Sayangku 🌤️";
+                } else if (hour >= 15 && hour < 18) {
+                    tagEl.textContent = "Sore yang Tenang, Sayangku 🌅";
+                } else {
+                    tagEl.textContent = "Istirahat & Doa Malam, Sayangku 🌙";
+                }
+            }
+
+            // ==========================================
+            // LOGIKA SURAT 3 LANGKAH
+            // ==========================================
+            function renderLetterCard(index) {
+                var contentEl = document.getElementById("letterContent");
+                var badgeEl = document.getElementById("cardStepBadge");
+                var prevBtn = document.getElementById("prevCardBtn");
+                var nextBtn = document.getElementById("nextCardBtn");
+                var dotsContainer = document.getElementById("stepDots");
+
+                if (!contentEl || !badgeEl || !prevBtn || !nextBtn || !dotsContainer) return;
+
+                var card = letterCards[index];
+                contentEl.style.opacity = "0";
+
+                setTimeout(function () {
+                    badgeEl.textContent = card.badge;
+
+                    // Update indikator titik
+                    var dots = dotsContainer.querySelectorAll(".step-dot");
+                    for (var i = 0; i < dots.length; i++) {
+                        if (i === index) {
+                            dots[i].classList.add("active");
+                        } else {
+                            dots[i].classList.remove("active");
+                        }
+                    }
+
+                    // Susun HTML konten surat secara aman
+                    var html = '<h2 class="letter-title">' + card.title + '</h2>';
+                    if (card.isPrayer) {
+                        html += '<div class="prayer-highlight">';
+                        for (var p = 0; p < card.paragraphs.length; p++) {
+                            html += '<p class="letter-text">' + card.paragraphs[p] + '</p>';
+                        }
+                        html += '</div>';
+                    } else {
+                        for (var j = 0; j < card.paragraphs.length; j++) {
+                            html += '<p class="letter-text">' + card.paragraphs[j] + '</p>';
+                        }
+                    }
+
+                    if (card.hasSignature) {
+                        html += '<div class="letter-signature">Dari wanita yang sangat mencintaimu,<span>Mira Tania Diah Hapsari.</span></div>';
+                    }
+
+                    contentEl.innerHTML = html;
+                    contentEl.style.opacity = "1";
+
+                    // Update status tombol navigasi
+                    prevBtn.disabled = (index === 0);
+                    if (index === letterCards.length - 1) {
+                        nextBtn.textContent = "Baca Ulang dari Awal ↺";
+                    } else {
+                        nextBtn.textContent = "Baca Selanjutnya →";
+                    }
+                }, 140);
+            }
+
+            function handleCardNavigation(direction) {
+                if (direction === 1) {
+                    if (currentCardIndex < letterCards.length - 1) {
+                        currentCardIndex++;
+                    } else {
+                        currentCardIndex = 0;
+                    }
+                } else if (direction === -1 && currentCardIndex > 0) {
+                    currentCardIndex--;
+                }
+                renderLetterCard(currentCardIndex);
+            }
+
+            // ==========================================
+            // LOGIKA PELUKAN VIRTUAL INTERAKTIF
+            // ==========================================
+            function spawnFloatingHearts(originX, originY) {
+                var symbols = ["🤍", "💛", "✨", "☀️", "🧡"];
+                var count = 7;
+
+                for (var i = 0; i < count; i++) {
+                    var el = document.createElement("span");
+                    el.className = "floating-heart";
+                    el.textContent = symbols[i % symbols.length];
+
+                    var offsetX = (Math.random() - 0.5) * 140;
+                    var offsetY = (Math.random() - 0.5) * 30;
+                    var size = 18 + Math.floor(Math.random() * 12);
+
+                    el.style.left = Math.max(16, Math.min(window.innerWidth - 40, originX + offsetX)) + "px";
+                    el.style.top = Math.max(40, originY + offsetY) + "px";
+                    el.style.fontSize = size + "px";
+                    el.style.animationDelay = (i * 0.07) + "s";
+
+                    document.body.appendChild(el);
+
+                    (function (node) {
+                        setTimeout(function () {
+                            if (node && node.parentNode) {
+                                node.parentNode.removeChild(node);
+                            }
+                        }, 2500);
+                    })(el);
+                }
+            }
+
+            function triggerVirtualHug(event) {
+                hugCount++;
+                var countEl = document.getElementById("hugCount");
+                var msgTextEl = document.getElementById("hugMessageText");
+                var msgBoxEl = document.getElementById("hugMessageBox");
+                var hugBtn = document.getElementById("hugBtn");
+
+                if (countEl) {
+                    countEl.textContent = String(hugCount);
+                }
+
+                // Pilih kalimat penguat acak yang berbeda dari sebelumnya
+                var nextIndex = Math.floor(Math.random() * hugAffirmations.length);
+                if (nextIndex === lastAffirmationIndex && hugAffirmations.length > 1) {
+                    nextIndex = (nextIndex + 1) % hugAffirmations.length;
+                }
+                lastAffirmationIndex = nextIndex;
+
+                if (msgTextEl) {
+                    msgTextEl.textContent = hugAffirmations[nextIndex];
+                }
+
+                if (msgBoxEl) {
+                    msgBoxEl.style.transform = "scale(1.02)";
+                    setTimeout(function () {
+                        msgBoxEl.style.transform = "scale(1)";
+                    }, 180);
+                }
+
+                // Tentukan koordinat munculnya partikel hati
+                var rect = hugBtn ? hugBtn.getBoundingClientRect() : null;
+                var centerX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+                var centerY = rect ? rect.top : window.innerHeight * 0.6;
+
+                if (event && typeof event.clientX === "number" && event.clientX > 0) {
+                    centerX = event.clientX;
+                    centerY = event.clientY;
+                }
+
+                spawnFloatingHearts(centerX, centerY);
+
+                // Bunyikan nada lembut satu kali saat pelukan dikirim jika audio aktif
+                if (isAudioPlaying) {
+                    playSoftChimeNote(523.25); // Nada C5 hangat
+                }
+            }
+
+            // ==========================================
+            // LOGIKA CHECKLIST PENGINGAT PAGI
+            // ==========================================
+            function renderChecklist() {
+                var container = document.getElementById("checklistContainer");
+                var progressEl = document.getElementById("checklistProgress");
+                var allNoteEl = document.getElementById("allCheckedNote");
+
+                if (!container) return;
+
+                var completedCount = 0;
+                container.innerHTML = "";
+
+                for (var i = 0; i < checklistItems.length; i++) {
+                    var item = checklistItems[i];
+                    var isChecked = Boolean(checkedState[item.id]);
+                    if (isChecked) completedCount++;
+
+                    var btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "check-item" + (isChecked ? " checked" : "");
+                    btn.setAttribute("aria-pressed", isChecked ? "true" : "false");
+
+                    var boxHtml = '<span class="check-box">';
+                    if (isChecked) {
+                        boxHtml += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                    }
+                    boxHtml += '</span>';
+
+                    btn.innerHTML = boxHtml + '<span class="check-label">' + item.label + '</span>';
+
+                    (function (itemId) {
+                        btn.addEventListener("click", function () {
+                            checkedState[itemId] = !checkedState[itemId];
+                            renderChecklist();
+                        });
+                    })(item.id);
+
+                    container.appendChild(btn);
+                }
+
+                if (progressEl) {
+                    progressEl.textContent = completedCount + "/" + checklistItems.length;
+                }
+
+                if (allNoteEl) {
+                    if (completedCount === checklistItems.length) {
+                        allNoteEl.classList.add("visible");
+                    } else {
+                        allNoteEl.classList.remove("visible");
+                    }
+                }
+            }
+
+            // ==========================================
+            // WEB AUDIO API: NADA PAGI MENENANGKAN + FALLBACK AMAN
+            // ==========================================
+            function playSoftChimeNote(freq) {
+                try {
+                    if (!audioCtx) return;
+                    var now = audioCtx.currentTime;
+                    var osc = audioCtx.createOscillator();
+                    var gain = audioCtx.createGain();
+
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.12);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now);
+                    osc.stop(now + 2.7);
+                } catch (e) {
+                    // Abaikan secara aman jika browser membatasi audio
+                }
+            }
+
+            function updateAudioButtonUI(playing) {
+                var btn = document.getElementById("audioToggleBtn");
+                var icon = document.getElementById("audioIcon");
+                var label = document.getElementById("audioLabel");
+                if (!btn || !icon || !label) return;
+
+                if (playing) {
+                    btn.classList.add("is-playing");
+                    label.textContent = "Nada Aktif";
+                    icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B0653E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>';
+                } else {
+                    btn.classList.remove("is-playing");
+                    label.textContent = "Nada Pagi";
+                    icon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C87D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+                }
+            }
+
+            function stopAmbientAudio() {
+                isAudioPlaying = false;
+                if (chimeInterval) {
+                    clearInterval(chimeInterval);
+                    chimeInterval = null;
+                }
+                updateAudioButtonUI(false);
+            }
+
+            function toggleAmbientAudio() {
+                if (isAudioPlaying) {
+                    stopAmbientAudio();
+                    showToast("Nada pagi dijeda");
+                    return;
+                }
+
+                try {
+                    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) {
+                        showToast("Browser tidak mendukung audio ambient, tetap semangat ya Sayangku 🤍");
+                        return;
+                    }
+
+                    if (!audioCtx) {
+                        audioCtx = new AudioContextClass();
+                    }
+
+                    if (audioCtx.state === "suspended") {
+                        audioCtx.resume();
+                    }
+
+                    isAudioPlaying = true;
+                    updateAudioButtonUI(true);
+                    showToast("Memutar alunan nada pagi yang menenangkan...");
+
+                    // Tangga nada pentatonik mayor hangat (C4, E4, G4, A4, C5, D5)
+                    var peacefulNotes = [261.63, 329.63, 392.00, 440.00, 523.25, 587.33];
+                    var step = 0;
+
+                    playSoftChimeNote(peacefulNotes[0]);
+
+                    chimeInterval = setInterval(function () {
+                        if (!isAudioPlaying) return;
+                        step = (step + 1 + Math.floor(Math.random() * 2)) % peacefulNotes.length;
+                        playSoftChimeNote(peacefulNotes[step]);
+                    }, 2200);
+                } catch (err) {
+                    stopAmbientAudio();
+                    showToast("Audio diblokir browser, tapi doaku selalu menyertaimu 🤍");
+                }
+            }
+
+            // ==========================================
+            // PARTIKEL CAHAYA PAGI (CANVAS RESPONSIF)
+            // ==========================================
+            function initLightParticles() {
+                var canvas = document.getElementById("lightParticles");
+                if (!canvas || !canvas.getContext) return;
+
+                var ctx = canvas.getContext("2d");
+                var particles = [];
+                var particleCount = 26;
+
+                function resizeCanvas() {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+
+                resizeCanvas();
+                window.addEventListener("resize", resizeCanvas);
+
+                for (var i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        radius: 1.5 + Math.random() * 3,
+                        speedY: 0.18 + Math.random() * 0.35,
+                        speedX: (Math.random() - 0.5) * 0.25,
+                        alpha: 0.25 + Math.random() * 0.45
+                    });
+                }
+
+                function animateParticles() {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    for (var i = 0; i < particles.length; i++) {
+                        var p = particles[i];
+                        p.y -= p.speedY;
+                        p.x += p.speedX;
+
+                        if (p.y < -10) {
+                            p.y = canvas.height + 10;
+                            p.x = Math.random() * canvas.width;
+                        }
+                        if (p.x < -10) p.x = canvas.width + 10;
+                        if (p.x > canvas.width + 10) p.x = -10;
+
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                        ctx.fillStyle = "rgba(232, 168, 107, " + p.alpha + ")";
+                        ctx.fill();
+                    }
+
+                    window.requestAnimationFrame(animateParticles);
+                }
+
+                animateParticles();
+            }
+
+            // ==========================================
+            // INISIALISASI AMAN SAAT DOM SIAP
+            // ==========================================
+            function initApp() {
+                updateGreetingTag();
+                renderLetterCard(0);
+                renderChecklist();
+                initLightParticles();
+
+                var prevBtn = document.getElementById("prevCardBtn");
+                var nextBtn = document.getElementById("nextCardBtn");
+                var hugBtn = document.getElementById("hugBtn");
+                var audioBtn = document.getElementById("audioToggleBtn");
+
+                if (prevBtn) {
+                    prevBtn.addEventListener("click", function () {
+                        handleCardNavigation(-1);
+                    });
+                }
+
+                if (nextBtn) {
+                    nextBtn.addEventListener("click", function () {
+                        handleCardNavigation(1);
+                    });
+                }
+
+                if (hugBtn) {
+                    hugBtn.addEventListener("click", function (e) {
+                        triggerVirtualHug(e);
+                    });
+                }
+
+                if (audioBtn) {
+                    audioBtn.addEventListener("click", function () {
+                        toggleAmbientAudio();
+                    });
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
